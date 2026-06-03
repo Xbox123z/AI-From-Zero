@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; ── 修复中文输入法在 Git Bash 中失效 ──
+; 此修复通过禁止 Wi-Fi 网卡进入 D3 低功耗状态
+; 来防止网卡驱动在休眠恢复时崩溃
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0003]
+"PnPCapabilities"=dword:00000018
+"LprxEnable"=dword:00000000
